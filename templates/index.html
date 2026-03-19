@@ -1,0 +1,150 @@
+<DOCTYPE html>
+<html lang="ar" dir="rtl">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=divice-width,initial-scale=1.0">
+            <title>{{ clinic.name }}|حجز مواعيد</title>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+            <style>
+                :root{
+                    --main-blue: #1a237e;
+                    --accent-cyan: #00d4ff;
+                }
+                body{
+                    background-color: #f8f9fa;
+                    font-family: 'Segoe UI',sans-serif;
+                }
+                .hero{
+                    background:linear-gradient(rgba(26,35,126,0.8),rgba(26,35,126,0.8)),
+                    url('https://images.unplansh.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop');
+                    background-size:cover;
+                    background-position:center;
+                    color:white;
+                    padding:100px 0;
+                    border-radius:0 0 50px 50px;
+                }
+                .booking-card{
+                    border:none;
+                    border-radius:0px;
+                    box-shadow:0 15px 30px rgba(0,0,0,0.1);
+                    margin-top:-80px;
+                    z-index: 10;
+                }
+                .service-card img {
+                    width:100%;
+                    height:200px;
+                    object-fit:cover;
+                    border-radius:15px;
+                }
+                .btn-prymary{
+                    background-color:var(--main-blue);
+                    border:none;
+                    padding:12px 25px;
+                    border-radius: 10px;
+                    transition:0.3;
+                }
+                .btn-primary:hover {
+                    background-color: #0d165f;
+                    transform:translateY(-2px);
+                }
+                .form-control, .form-select {
+                    border-radius:10px;
+                    padding:12px;
+                    border: 1px solid #e0e0e0;
+                }
+            </style>
+        </head>
+        <body>
+            <header class="hero text-center">
+            <div class="container">
+                <h1 class="display-4 fw-bold">{{ clinic.name|default:"عيادة النخبة"}}</h1>
+                <p class="lead mb-4">رعايتكم هي مهمتنا الأسمى،أحجز الآن</p>
+                <span class="badge bd-light text-dark p-2 fs-6">سعر الكشفية {{clinic.price}}ل.س</span>
+            </div>
+            </header>
+            <div class="container my-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card boohing-card p-4 p-md-5 bg=white">
+                            <h3 class="text-center mb-4 text-dark-blue fw-bold">حجز موعد جديد</h3>
+                            {% if messages %}
+                            {% for m in messages %}
+                            <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}success{% endif %} alert-dismissible fade show"role="alert">
+                                {{ m }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cloce"></button>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+                        {% if clinic.is_subscription_active %}
+                        <form method="POST" action="{% url 'home' %}">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">اسم المريض</label>
+                                    <input type="text" name="name"placeholder="أدخل الإسم الثلاثي"required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">رقم الهاتف</label>
+                                    <input type="tel" name="phone" class="form-control" placeholder="09xxxxxxxxxx"required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">تاريخ الموعد</label>
+                                    <input type="date"name="date"class="form-control"required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">الوقت المفضل</label>
+                                    <select name="time" class="form-select"required>
+                                        <option value="" selected disabled>اختر الفترة...</option>
+                                        <option value="09:00">09:00 صباحا</option>
+                                        <option value="10:00">10:00 صباحا</option>
+                                        <option value="11:00">11:00 صباحا</option>
+                                        <option value="17:00">05:00 مساء</option>
+                                        <option value="18:00">06:00 مساء</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button tyype="submit" class="btn btn-primary w-100 fw-bld fs-5">تأكيد الحجز الآن</button>
+                                </div>
+                            </div> 
+                        </form>
+                        {% else %}
+                        <div class="text-center py-4">
+                            <div class="alert alert-warning fw-bold">
+                                عذرا،خدمة الحجز الإلكتروني متوقفة مؤقتا. يرجى مراجعة العيادة مباشرة.
+                            </div>
+                        </div>
+                        {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-5 pt-5 g-4 text-center">
+                    <h2 class="fw-bold mb-4">خدماتنا المتميزة</h2>
+                    <div class="col-md-4">
+                        <div class="card service-card p-3 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?q=80&w=400&h=300&fit=crop"class="mb-3"alt="Service">
+                            <h5 class="fw-bold">فحص شامل</h5>
+                            <p class="text-muted small">تشخيص دقيق باستخدام أحدث التقنيات الطبية.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card service-card p-3 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1631217816660-ad353559824e?q=80&w=400&h=300&fit=crop"class="mb-3"alt="Service">
+                            <h5 class="fw-bold">استشارات تخصصية</h5>
+                            <p class="text-muted small">نخبة من المستشارين في خدمتك دائما.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card service-card p-3 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=400&h=300&fit=crop"class="mb-3"alt="Service">
+                            <h5 class="fw-bold">متابعة دورية</h5>
+                            <p class="text-muted small">نرافقك في رحلة التعافي خطوة بخطوة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="bg-dark text-white text-center py-4 mt-5">
+                <p class="mb-0">جميع الحقوق محفوظة&copy;{{clinic.name}}2024</p>
+            </footer>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        </body>
+</html>

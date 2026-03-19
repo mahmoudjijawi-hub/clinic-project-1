@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول الطبيب</title>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+            <style>
+                body{
+                    background-color: #1a237e;
+                    height: 100vh;
+                    display: flex ;
+                    align-items: center;
+                    justify-content: center;
+                    font-family: 'Tajawal',sans-serif;
+                }
+                .login-card{
+                    background: white;
+                    padding: 40px;
+                    border-radius: 20px;
+                    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+                    width:100%;
+                    max-width: 400px;
+                }
+                .btn-primary{
+                    background-color: #1a237e;
+                    border: none;
+                    padding: 12px;
+                }
+            </style>
+</head>
+<body>
+    <div class="login-card">
+        <h3 class="text-center fw-bold mb-4">دخول الطبيب</h3>
+        {% if form.errors %}
+        <div class="alert alert-danger text-center">اسم المستخدم أوكلمة المرور غير صحيحة</div>
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="" class="form-label">اسم المستخدم</label>
+                <input type="text" name="username" class="form-control"placeholder="اسم المستخدم"required>
+            </div>
+            <div class="mb-4">
+                <label for="" class="form-label">كلمة المرور</label>
+                <input type="password" name="password" class="form-control"placeholder="*********"required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 fw-bold">تسجيل الدخول</button>
+        </form>
+        <div class="text-center mt-3"><a href="{% url 'home' %}"class="text-muted small">العودة للرئيسية</a>
+        </div>
+    </div>
+</body>
+</html>
